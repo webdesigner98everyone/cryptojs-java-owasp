@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+    <title>CryptoJS → Java AES Demo</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+</head>
+<body>
+    <h2>🔐 Demo Cifrado CryptoJS ↔ Java</h2>
+    
+    <input id="texto" type="text" value="Mensaje secreto para Java" style="width:300px">
+    <button onclick="cifrar()">Cifrar AES</button>
+    
+    <h3>Resultados (copiar a Java):</h3>
+    <p><b>Ciphertext:</b> <span id="ciphertext"></span></p>
+    <p><b>Key:</b> <span id="key"></span></p>
+    <p><b>IV:</b> <span id="iv"></span></p>
+
+    <script>
+	    const clave = CryptoJS.enc.Utf8.parse("clave12345678901");  // ← 16 chars EXACTOS
+	    const iv    = CryptoJS.enc.Utf8.parse("iv12345678901234");  // ← 16 chars EXACTOS
+
+        function cifrar() {
+            const texto = document.getElementById("texto").value;
+            
+            const cifrado = CryptoJS.AES.encrypt(texto, clave, {
+                iv: iv,
+                mode: CryptoJS.mode.CBC,
+                padding: CryptoJS.pad.Pkcs7
+            });
+            
+            const ciphertextB64 = cifrado.ciphertext.toString(CryptoJS.enc.Base64);
+            const keyB64 = CryptoJS.enc.Base64.stringify(clave);
+            const ivB64 = CryptoJS.enc.Base64.stringify(iv);
+            
+            document.getElementById("ciphertext").textContent = ciphertextB64;
+            document.getElementById("key").textContent = keyB64;
+            document.getElementById("iv").textContent = ivB64;
+            
+            console.log("Listo para Java:", {ciphertextB64, keyB64, ivB64});
+        }
+    </script>
+</body>
+</html>
